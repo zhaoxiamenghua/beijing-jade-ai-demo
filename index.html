@@ -7,8 +7,8 @@
   <meta name="description" content="北京玉雕数字陈列。细看五件玉雕的器型、材质与纹饰。">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>北京玉雕 · 墨黑展示版</title>
-  <script type="module" crossorigin src="/beijing-jade-ai-demo/assets/index-Dr-gnQo0.js"></script>
-  <link rel="stylesheet" crossorigin href="/beijing-jade-ai-demo/assets/index-DuO8cdYc.css">
+  <script type="module" crossorigin src="/beijing-jade-ai-demo/assets/index-uhkxDBJ7.js"></script>
+  <link rel="stylesheet" crossorigin href="/beijing-jade-ai-demo/assets/index-BD25PoP8.css">
 </head>
 <body class="ink-edition">
 <div id="root">
@@ -20,14 +20,6 @@
       <a href="#design/plan" data-site-section="design"><span class="edition-copy"><span>设计创作</span></span></a>
     </nav>
   </header>
-  <nav class="desk-jump" id="desk-nav" aria-label="工作区子页" hidden>
-    <div class="desk-jump-inner">
-      <a href="#research/ask" data-desk-area="research" aria-controls="ask" hidden>查资料</a>
-      <a href="#research/gallery" data-desk-area="research" aria-controls="gallery" hidden>文献浏览</a>
-      <a href="#design/plan" data-desk-area="design" aria-controls="plan" hidden>拟设计方案</a>
-      <a href="#design/generate" data-desk-area="design" aria-controls="generate" hidden>生图</a>
-    </div>
-  </nav>
   <main>
     <section id="home" class="exhibition" aria-labelledby="exhibition-title">
 <div class="exhibition-intro">
@@ -70,7 +62,7 @@
       <h2 id="exhibit-name">白玉背壶瓶</h2>
       <p id="exhibit-meta"></p><p id="exhibit-description"></p>
     </div>
-    <div class="exhibit-caption-actions"><div class="view-controls" data-view-controls role="group" aria-label="器物图像"></div>
+    <div class="exhibit-caption-actions">
       <div class="exhibit-steppers" aria-label="按顺序切换器物">
         <button type="button" id="exhibit-prev" aria-label="上一件器物">← <span>上一器</span></button>
         <button type="button" id="exhibit-next" aria-label="下一件器物"><span>下一器</span> →</button>
@@ -92,6 +84,12 @@
 </section>
     <section id="research" class="desk-area" aria-labelledby="research-title" hidden>
 <header class="desk-heading"><div><h1 id="research-title">资料研究</h1><p>从研究问题出发，找到可引用的器物档案与文献。</p></div></header>
+      <nav class="desk-jump" aria-label="资料研究子页">
+        <div class="desk-jump-inner">
+          <a href="#research/ask" aria-controls="ask">查资料</a>
+          <a href="#research/gallery" aria-controls="gallery">文献浏览</a>
+        </div>
+      </nav>
       <section id="ask" class="workbench workbench--ask" aria-labelledby="ask-title" hidden>
       
       <div class="workbench-content"><header class="page-heading" data-chapter="01"><h2 id="ask-title">查资料</h2><p>查询器型、纹饰、材质与工艺，追溯档案出处。</p></header>
@@ -131,6 +129,12 @@
     </section>
     <section id="design" class="desk-area" aria-labelledby="design-title" hidden>
 <header class="desk-heading"><div><h1 id="design-title">设计创作</h1><p>把研究依据写进方案，再用效果图检验造型。</p></div></header>
+      <nav class="desk-jump" aria-label="设计创作子页">
+        <div class="desk-jump-inner">
+          <a href="#design/plan" aria-controls="plan">拟设计方案</a>
+          <a href="#design/generate" aria-controls="generate">生图</a>
+        </div>
+      </nav>
       <section id="plan" class="workbench workbench--design" aria-labelledby="plan-title" hidden>
       
       <div class="workbench-content"><header class="page-heading" data-chapter="02"><h2 id="plan-title">拟设计方案</h2><p>整理研究依据，写下可继续编辑的玉雕设计方案。</p></header>
