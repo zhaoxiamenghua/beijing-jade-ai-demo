@@ -1,18 +1,200 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f4ec" />
-    <meta name="description" content="北京玉雕 AI——从器物、纹饰与工艺研究出发，进入玉雕设计创作。" />
-    <link rel="icon" href="/beijing-jade-ai-demo/favicon.svg" type="image/svg+xml" />
-    <title>北京玉雕 · 研究与创作</title>
-    <script>document.documentElement.classList.add('visual-motion')</script>
-    <script type="module" crossorigin src="/beijing-jade-ai-demo/assets/index-Ds0cD4yA.js"></script>
-    <link rel="stylesheet" crossorigin href="/beijing-jade-ai-demo/assets/index-DTWXBB6S.css">
-  </head>
-  <body style="margin:0">
-    <div id="root"></div>
-    <noscript>请开启浏览器 JavaScript。</noscript>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191d1a">
+  <meta name="description" content="北京玉雕数字陈列。细看五件玉雕的器型、材质与纹饰。">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>北京玉雕 · 墨黑展示版</title>
+  <script type="module" crossorigin src="/beijing-jade-ai-demo/assets/index-aMY2v56_.js"></script>
+  <link rel="stylesheet" crossorigin href="/beijing-jade-ai-demo/assets/index-hfIAaDp4.css">
+</head>
+<body class="ink-edition">
+<div id="root">
+  <header class="site-header">
+    <a class="brand" href="#"><span class="square" aria-hidden="true"></span><span><strong>北京玉雕 AI</strong><small lang="en">BEIJING JADE CARVING</small></span></a>
+    <nav class="version-nav" aria-label="主导航">
+      <a href="#" data-site-section="home" aria-current="page"><span class="edition-copy"><span>藏品展示</span></span></a>
+      <a href="#research/ask" data-site-section="research"><span class="edition-copy"><span>资料研究</span></span></a>
+      <a href="#design/plan" data-site-section="design"><span class="edition-copy"><span>设计创作</span></span></a>
+    </nav>
+  </header>
+  <nav class="desk-jump" id="desk-nav" aria-label="工作区子页" hidden>
+    <div class="desk-jump-inner">
+      <a href="#research/ask" data-desk-area="research" aria-controls="ask" hidden>查资料</a>
+      <a href="#research/gallery" data-desk-area="research" aria-controls="gallery" hidden>文献浏览</a>
+      <a href="#design/plan" data-desk-area="design" aria-controls="plan" hidden>拟设计方案</a>
+      <a href="#design/generate" data-desk-area="design" aria-controls="generate" hidden>生图</a>
+    </div>
+  </nav>
+  <main>
+    <section id="home" class="exhibition" aria-labelledby="exhibition-title">
+<div class="exhibition-intro">
+<p class="eyebrow">
+<span class="square">
+</span> 燕京八绝之一</p>
+<h1 id="exhibition-title">北京<br>玉雕</h1>
+<p class="exhibition-english" lang="en">Beijing Jade<br> Carving</p>
+<p class="intro-note">从器物的形与纹出发，观察材料、工艺与造型如何共同构成玉雕之美。</p>
+</div>
+<div class="stage dark-stage" id="dark-stage" tabindex="-1" aria-label="玉器数字陈列"><span id="exhibits" class="exhibit-anchor" aria-hidden="true"></span>
+  <div class="stage-label">
+    <span>数字器物陈列 <small lang="en">OBJECT STUDY</small></span>
+    <button type="button" id="focus-stage" class="stage-focus" aria-pressed="false">专注观器 <span aria-hidden="true">↗</span></button>
+  </div>
+  <span class="stage-index" id="stage-index" aria-hidden="true">03 / 05</span>
+  <div class="stage-wall">
+    <div class="exhibit-main">
+      <div class="exhibit-compare" id="compare">
+        <svg class="magic-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <filter id="magic-backlight-filter" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blurred"></feGaussianBlur>
+            <feColorMatrix type="saturate" in="blurred" values="4" result="saturated"></feColorMatrix>
+            <feComposite in="SourceGraphic" in2="saturated" operator="over"></feComposite>
+          </filter>
+        </svg>
+        <img id="exhibit-backlight" class="exhibit-backlight" src="./assets/hero/display/I063.png" alt="" aria-hidden="true" draggable="false">
+        <img id="exhibit-photo" src="./assets/hero/display/I063.png" alt="白玉背壶瓶照片" draggable="false">
+        <img id="exhibit-line" class="exhibit-line" src="./assets/hero/linework/I063.png" alt="白玉背壶瓶线稿" draggable="false">
+        <div class="result-divider" aria-hidden="true"><span>对照</span></div>
+        <input id="exhibit-slider" type="range" min="0" max="100" value="50" aria-label="调整照片与线稿的对照比例">
+      </div>
+      <div class="image-labels" aria-hidden="true"><span>器物照片</span><span>白描线稿</span></div>
+    </div>
+    <div class="exhibit-thumbnails" id="exhibit-thumbnails" role="group" aria-label="切换展品"></div>
+  </div>
+  <div class="exhibit-caption">
+    <div class="exhibit-caption-copy" aria-live="polite">
+      <p class="exhibit-overline"><span id="exhibit-position">I063</span> · 当前器物</p>
+      <h2 id="exhibit-name">白玉背壶瓶</h2>
+      <p id="exhibit-meta"></p><p id="exhibit-description"></p>
+    </div>
+    <div class="exhibit-caption-actions"><div class="view-controls" data-view-controls role="group" aria-label="器物图像"></div>
+      <div class="exhibit-steppers" aria-label="按顺序切换器物">
+        <button type="button" id="exhibit-prev" aria-label="上一件器物">← <span>上一器</span></button>
+        <button type="button" id="exhibit-next" aria-label="下一件器物"><span>下一器</span> →</button>
+      </div>
+      <a id="exhibit-archive" class="magic-hover-button" href="#research/gallery/i063"><span class="magic-hover-default"><span>查看档案</span></span><span class="magic-hover-reveal"><span>查看档案</span><span aria-hidden="true">→</span></span></a>
+    </div>
+  </div>
+  <p class="stage-hint" id="compare-hint">拖动分界线对照照片与线稿；方向键微调，触摸横滑切换器物。</p>
+</div>
+<div class="exhibition-guide" id="entries">
+<p class="eyebrow">研究与创作工作台</p>
+<h2>从器物出发，<br>让研究进入创作。</h2>
+<p>从资料检索走到方案设计，再预览玉雕效果图。</p>
+<div class="entrances">
+<a href="#research/ask"><span class="chapter-number" aria-hidden="true">01</span><span class="chapter-text"><strong>资料研究</strong><span class="entrance-en" lang="en">Research</span><small>查资料、浏览文献，并引用到设计。</small></span><span class="entrance-arrow" aria-hidden="true">↘</span></a>
+<a href="#design/plan"><span class="chapter-number" aria-hidden="true">02</span><span class="chapter-text"><strong>设计创作</strong><span class="entrance-en" lang="en">Studio</span><small>拟定设计方案，将方案转成玉雕效果图。</small></span><span class="entrance-arrow" aria-hidden="true">↘</span></a>
+</div>
+</div>
+</section>
+    <section id="research" class="desk-area" aria-labelledby="research-title" hidden>
+<header class="desk-heading"><div><h1 id="research-title">资料研究</h1><p>从研究问题出发，找到可引用的器物档案与文献。</p></div></header>
+      <section id="ask" class="workbench workbench--ask" aria-labelledby="ask-title" hidden>
+      
+      <div class="workbench-content"><header class="page-heading" data-chapter="01"><h2 id="ask-title">查资料</h2><p>查询器型、纹饰、材质与工艺，追溯档案出处。</p></header>
+      
+          <form id="ask-form" class="composer jade-composer" novalidate>
+            <div class="composer-head"><span class="composer-number">01</span><div><span class="composer-kicker">RESEARCH DESK</span><h2>从问题进入证据</h2></div><span class="composer-state"><i></i> 本地档案</span></div>
+            <div class="field-shell">
+              <span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span>
+              <div class="field-heading"><label for="question">研究问题</label><span>器型 / 纹饰 / 工艺</span></div>
+              <textarea id="question" name="question" aria-describedby="question-error" rows="4" maxlength="3000" required placeholder="例如，这件香熏的口沿和腹部分别用了什么雕法？"></textarea>
+              <div class="field-footer"><span>回答将附研究依据与来源</span><output id="question-count" for="question">0 / 3000</output></div>
+            </div>
+            <div class="prompt-row" aria-label="快捷研究问题"><span>快捷问题</span><button type="button" class="ripple-button" data-prompt-for="question" data-prompt="玉镂雕牡丹纹香熏的盖、口沿和腹部分别采用了哪些雕刻工艺？">器物与工艺</button><button type="button" class="ripple-button" data-prompt-for="question" data-prompt="翡翠插屏《四海腾欢》如何利用翡翠俏色组织龙、云与水纹？">纹饰与材质</button><button type="button" class="ripple-button" data-prompt-for="question" data-prompt="白玉背壶瓶的器型、双耳与瓶身装饰有哪些可核对的档案记录？">馆藏与出处</button></div>
+            <p id="question-error" class="field-error" hidden>请填写研究问题。</p><div class="form-actions"><button type="button" class="example ripple-button" data-clear="ask">清空</button><button type="button" class="example ripple-button" data-example="ask">填入完整示例</button><button class="primary shimmer-button ripple-button" type="submit"><span class="shimmer-spark" aria-hidden="true"></span><span class="shimmer-inner" aria-hidden="true"></span><span class="button-label">查询资料</span><span class="button-arrow" aria-hidden="true">→</span></button></div>
+          </form>
+          <p class="operation-status" id="ask-status" role="status"></p>
+          <section class="research-result" id="ask-result" aria-label="查询结果" hidden></section>
+      </div>
+      <aside class="material-slot material-slot--research archive" aria-label="器物图版" data-archive></aside>
+    </section>
+    <section class="ink-library" id="gallery" aria-labelledby="gallery-title" hidden>
+      
+<div class="ink-library-content"><header class="work-title archive-title" data-chapter="03"><div><h2 id="gallery-title">文献浏览</h2><p>浏览器物图版、馆藏记录与研究条目。</p></div><div class="archive-summary" aria-label="图库概览"><span><strong>19</strong>资料条目</span><span><strong>05</strong>精选器物</span><span><strong>02</strong>图版对照</span></div></header>
+      <div class="library-toolband">
+        <div class="library-controls">
+          <label class="gallery-search"><span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span><span class="sr-only">搜索文献图库</span><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><input type="search" id="gallery-search" placeholder="搜索器物、纹饰、工艺或文献正文"><kbd>⌕</kbd></label>
+          <label class="sort-control"><span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span><span class="control-caption">排序</span><select id="gallery-sort" aria-label="排序"><option value="relevance">相关程度</option><option value="recent">最新收录</option></select></label>
+          <button type="button" id="saved-filter" class="example ripple-button" aria-pressed="false"><svg class="save-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.25h8v11.5L8 10.75l-4 3z"/></svg><span>我的收藏</span></button>
+        </div>
+        <div class="library-filters"><label>题材或主题 <select id="gallery-topic"><option value="">全部题材／主题</option></select></label><label>年代 <select id="gallery-era"><option value="">全部已知年代</option></select></label><button type="button" id="clear-filters" class="example ripple-button">清空筛选</button></div>
+        <div class="categories" id="categories" role="group" aria-label="资料分类"></div>
+      </div>
+      <p class="library-count" id="library-count" role="status"></p>
+      <div class="masonry" id="library-grid"></div>
+      <button type="button" id="load-more" class="example ripple-button" hidden>加载更多</button>
+</div></section>
+    </section>
+    <section id="design" class="desk-area" aria-labelledby="design-title" hidden>
+<header class="desk-heading"><div><h1 id="design-title">设计创作</h1><p>把研究依据写进方案，再用效果图检验造型。</p></div></header>
+      <section id="plan" class="workbench workbench--design" aria-labelledby="plan-title" hidden>
+      
+      <div class="workbench-content"><header class="page-heading" data-chapter="02"><h2 id="plan-title">拟设计方案</h2><p>整理研究依据，写下可继续编辑的玉雕设计方案。</p></header>
+      
+          <section class="basis evidence-tray" aria-labelledby="basis-title">
+            <div class="basis-title"><div><span class="composer-kicker">EVIDENCE TRAY</span><h2 id="basis-title">研究依据</h2></div><a href="#research/gallery">从图库选资料 <span aria-hidden="true">↗</span></a></div>
+            <div id="design-basis"></div>
+          </section>
+          <form id="design-form" class="composer jade-composer" novalidate>
+            <div class="composer-head"><span class="composer-number">02</span><div><span class="composer-kicker">DESIGN BRIEF</span><h2>让依据进入造型</h2></div><span class="composer-state"><i></i> 可编辑方案</span></div>
+            <div class="field-shell">
+              <span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span>
+              <div class="field-heading"><label for="idea">设计需求</label><span>用途 / 器型 / 主题</span></div>
+              <textarea id="idea" name="idea" aria-describedby="idea-error" rows="4" maxlength="2000" required placeholder="写下用途、器型、主题，或想参考的纹饰与工艺。"></textarea>
+              <div class="field-footer"><span>生成后仍可逐段修改</span><output id="idea-count" for="idea">0 / 2000</output></div>
+            </div>
+            <div class="prompt-row" aria-label="快捷设计方向"><span>设计方向</span><button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考白玉背壶瓶，设计一件案头白玉花器。保留双耳与鼓腹的比例，以浅浮雕表现疏落兰叶。">案头花器</button><button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考玉镂雕牡丹纹香熏，设计一件便于清洁的青玉香器。盖部用镂雕，腹部用减地浅浮雕表现牡丹。">青玉香器</button><button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考翡翠插屏《四海腾欢》，设计一组小型案头插屏。用龙、云与水纹构成视线，保留材料俏色。">案头插屏</button></div>
+            <p id="idea-error" class="field-error" hidden>请填写设计需求。</p><div class="form-actions"><button type="button" class="example ripple-button" data-clear="design">清空重新填写</button><button type="button" class="example ripple-button" data-example="design">填入完整示例</button><button class="primary shimmer-button ripple-button" type="submit"><span class="shimmer-spark" aria-hidden="true"></span><span class="shimmer-inner" aria-hidden="true"></span><span class="button-label">拟定方案</span><span class="button-arrow" aria-hidden="true">→</span></button></div>
+          </form>
+          <p class="operation-status" id="design-status" role="status"></p>
+          <section class="research-result" id="design-result" aria-label="方案结果" hidden></section>
+      </div>
+      <aside class="material-slot material-slot--design archive" aria-label="器物图版" data-archive></aside>
+    </section>
+      <section id="generate" class="drawing-section" aria-labelledby="draw-title" hidden>
+        <header class="drawing-heading"><h2 id="draw-title">生成效果图</h2><p>把器型、材质、纹饰和画面要求写进说明。生成后可下载图片。</p></header>
+        <div class="drawing-grid">
+          <form id="draw-form" class="composer jade-composer drawing-form" novalidate>
+            <div class="field-shell"><span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span>
+              <div class="field-heading"><label for="draw-prompt">生图说明</label></div>
+              <textarea id="draw-prompt" rows="7" maxlength="4000" aria-describedby="draw-status" placeholder="例如，青玉案头香器，圆润鼓腹，盖部透雕，浅浮雕牡丹，暖白背景，三分之四侧视图。"></textarea>
+              <div class="field-footer"><output id="draw-count" for="draw-prompt">0 / 4000</output></div>
+            </div>
+            <div class="draw-settings"><label for="draw-size">画幅</label><select id="draw-size"><option value="1024x1024">方形 1:1</option><option value="1536x1024">横向 3:2</option><option value="1024x1536">纵向 2:3</option></select></div>
+            <div class="form-actions"><button class="primary shimmer-button ripple-button" type="submit"><span class="shimmer-spark" aria-hidden="true"></span><span class="shimmer-inner" aria-hidden="true"></span><span class="button-label">生成效果图</span></button></div>
+            <p id="draw-status" class="operation-status" role="status"></p>
+          </form>
+          <figure class="draw-preview" aria-labelledby="draw-preview-title">
+            <figcaption id="draw-preview-title">效果图预览</figcaption>
+            <div class="draw-preview-canvas"><p id="draw-empty">生成后的效果图将显示在这里</p><img id="draw-image" alt="根据生图说明生成的玉雕效果图" hidden></div>
+            <a id="draw-download" class="example" download hidden>下载效果图</a>
+          </figure>
+        </div>
+      </section>
+    </section>
+    <section class="ink-about content-width" id="about" aria-labelledby="about-title" hidden>
+      <header class="work-title"><h1 id="about-title">关于项目</h1><p>从器物图像出发，查找北京玉雕的研究依据。</p></header>
+      <div class="about-copy">
+        <h2>档案如何使用</h2><p>展示版收录已有玉雕照片和线稿。工作台汇集馆藏记录、已有研究笔记和图像档案，可将查询结果或图库条目带入设计方案。</p>
+        <h2>出处与核验</h2><p>来源日期按馆方核对日期或档案记录日期标注。图像的视觉观察属于研究线索，信息尚未核实会在条目内标出。使用馆藏资料时请保留出处。</p>
+      </div>
+</section>
+  </main>
+  <dialog id="library-detail" class="detail" aria-labelledby="detail-title">
+    <div class="detail-bar"><div class="detail-bar-brand"><span>ARCHIVE / READER</span><strong>资料详情</strong></div><button class="example ripple-button" id="close-detail" type="button" autofocus><span>关闭</span><span aria-hidden="true">×</span></button></div>
+    <p class="detail-notice" data-detail-notice role="status"></p><div id="detail-content"></div>
+    <div id="detail-actions" class="detail-action-dock"></div>
+  </dialog>
+  <p class="notice" id="notice" role="status"></p>
+
+  <footer class="site-footer">
+    <div class="footer-catalog"><span lang="en">BJYC / DIGITAL ARCHIVE</span><small>器物 · 文献 · 方案</small></div>
+    <nav class="footer-links" aria-label="页脚导航"><a href="#"><span aria-hidden="true">↖</span><span>返回陈列</span></a><a href="#about"><span>关于项目</span><span aria-hidden="true">↗</span></a></nav>
+  </footer>
+</div>
+</body>
 </html>
