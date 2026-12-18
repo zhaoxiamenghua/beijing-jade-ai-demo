@@ -5,12 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#191d1a">
   <meta name="description" content="对照北京玉雕照片与线稿，查阅器物档案和馆藏文献，引用资料拟定设计方案。">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>北京玉雕 AI · 藏品展示</title>
-  <script type="module" crossorigin src="/beijing-jade-ai-demo/assets/index-BSa9Ll_t.js"></script>
-  <link rel="stylesheet" crossorigin href="/beijing-jade-ai-demo/assets/index-EH58mCLs.css">
+  <script type="module" crossorigin src="/beijing-jade-ai-demo/assets/index-CysM8ka4.js"></script>
+  <link rel="stylesheet" crossorigin href="/beijing-jade-ai-demo/assets/index-CFmelFnO.css">
 </head>
 <body class="ink-edition">
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <filter id="outline-light-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .978  0 0 0 0 .906  -1.48 0 0 1.41 0"/>
+    </filter>
+    <filter id="outline-dark-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 .075  0 0 0 0 .176  0 0 0 0 .14  -1.55 0 0 1.48 0"/>
+    </filter>
+    <filter id="outline-fine-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .978  0 0 0 0 .906  -1.92 0 0 1.83 0"/>
+    </filter>
+  </defs>
+</svg>
 <div id="root">
   <header class="site-header">
     <a class="brand" href="#"><span class="square" aria-hidden="true"></span><span><strong>北京玉雕 AI</strong><small lang="en">BEIJING JADE CARVING</small></span></a>
@@ -48,7 +61,10 @@
         </svg>
         <img id="exhibit-backlight" class="exhibit-backlight" loading="lazy" src="./assets/hero/display/I063.webp" alt="" aria-hidden="true" draggable="false">
         <img id="exhibit-photo" fetchpriority="high" src="./assets/hero/display/I063.webp" alt="白玉背壶瓶照片" draggable="false">
-        <img id="exhibit-line" class="exhibit-line" fetchpriority="high" src="./assets/hero/linework/I063.webp" alt="白玉背壶瓶线稿" draggable="false">
+        <div class="line-window">
+          <img id="exhibit-line" class="exhibit-line" fetchpriority="high" src="./assets/hero/linework/I063-outline.png" alt="白玉背壶瓶线稿" draggable="false">
+          <img id="outline-base" src="./assets/hero/linework/I063-outline.png" alt="" aria-hidden="true" draggable="false">
+        </div>
         <div class="result-divider" aria-hidden="true"><span>对照</span></div>
         <input id="exhibit-slider" type="range" min="0" max="100" value="50" aria-label="调整照片与线稿的对照比例">
       </div>
@@ -95,6 +111,11 @@
       <div class="workbench-content"><header class="page-heading" data-chapter="01"><h2 id="ask-title">想了解哪件玉雕？</h2><p>查询结果可引用到设计方案。</p></header>
       
           <form id="ask-form" class="composer jade-composer" novalidate>
+            <div class="prompt-row" role="group" aria-label="快捷研究问题">
+              <button type="button" class="ripple-button" data-prompt-for="question" data-prompt="玉镂雕牡丹纹香熏的盖、口沿和腹部分别采用了哪些雕刻工艺？"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42h20M16 41l1-5m15 5-1-5M10 23Q10 39 24 37Q38 39 38 23Z M9 23h30M12 20Q13 14 22 13L22 10Q19 6 24 5Q29 6 26 10V13Q35 14 36 20ZM8 24C0 14 0 32 11 30M40 24C48 14 48 32 37 30M17 18l3-2m2 2 2-2m3 2 1-1M20 30q4-7 8 0q-4 6-8 0Z"/></svg><span>器物与工艺<small>牡丹纹香熏</small></span></button>
+              <button type="button" class="ripple-button" data-prompt-for="question" data-prompt="翡翠插屏《四海腾欢》如何利用翡翠俏色组织龙、云与水纹？"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 39h36M10 39v-5h28v5M7 32V8h34v24ZM10 11h28v18H10ZM11 25q10-3 10-10m0 0 2 1m-2-1-4 1m7 10c5-9 8-4 12-10m-4 0 4 0v4M5 42h10m18 0h10"/></svg><span>纹饰与材质<small>四海腾欢</small></span></button>
+              <button type="button" class="ripple-button" data-prompt-for="question" data-prompt="白玉背壶瓶的器型、双耳与瓶身装饰有哪些可核对的档案记录？"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10h14M19 10q-3 11-7 15C6 34 14 39 19 39H29C34 39 42 34 36 25Q32 21 29 10M17 42h14M18 14c-9-3-10 9-4 9M30 14c9-3 10 9 4 9M18 7q6-7 12 0M20 34c8-4 6-11 10-12m-6 8q-7-1-6-7q6 1 6 7m1 1 5-2"/></svg><span>馆藏与出处<small>白玉背壶瓶</small></span></button>
+            </div>
             <div class="field-shell">
               <span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span>
               <div class="field-heading"><label for="question"><svg class="studio-mark" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5Q7 3 12 6Q17 3 21 4.5V19Q17 17 12 20Q7 17 3 19Z M12 6V20 M6 8L9 8.7 M6 11.5L9 12.2"/></svg>研究问题</label></div>
@@ -106,11 +127,6 @@
               <button type="button" class="example ripple-button" data-example="ask"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h14V8ZM14 3v6h5M9 12h6M9 16h4"/></svg>完整示例</button>
               <div class="field-footer"><output id="question-count" for="question">0 / 3000</output></div>
               <button class="primary shimmer-button ripple-button" type="submit"><span class="shimmer-spark" aria-hidden="true"></span><span class="shimmer-inner" aria-hidden="true"></span><span class="button-label">查询资料</span><span class="button-arrow" aria-hidden="true">→</span></button>
-            </div>
-            <div class="prompt-row" role="group" aria-label="快捷研究问题"><span>示例问题</span>
-              <button type="button" class="ripple-button" data-prompt-for="question" data-prompt="玉镂雕牡丹纹香熏的盖、口沿和腹部分别采用了哪些雕刻工艺？"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42h20M16 41l1-5m15 5-1-5M10 23Q10 39 24 37Q38 39 38 23Z M9 23h30M12 20Q13 14 22 13L22 10Q19 6 24 5Q29 6 26 10V13Q35 14 36 20ZM8 24C0 14 0 32 11 30M40 24C48 14 48 32 37 30M17 18l3-2m2 2 2-2m3 2 1-1M20 30q4-7 8 0q-4 6-8 0Z"/></svg><span>器物与工艺<small>牡丹纹香熏</small></span></button>
-              <button type="button" class="ripple-button" data-prompt-for="question" data-prompt="翡翠插屏《四海腾欢》如何利用翡翠俏色组织龙、云与水纹？"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 39h36M10 39v-5h28v5M7 32V8h34v24ZM10 11h28v18H10ZM11 25q10-3 10-10m0 0 2 1m-2-1-4 1m7 10c5-9 8-4 12-10m-4 0 4 0v4M5 42h10m18 0h10"/></svg><span>纹饰与材质<small>四海腾欢</small></span></button>
-              <button type="button" class="ripple-button" data-prompt-for="question" data-prompt="白玉背壶瓶的器型、双耳与瓶身装饰有哪些可核对的档案记录？"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10h14M19 10q-3 11-7 15C6 34 14 39 19 39H29C34 39 42 34 36 25Q32 21 29 10M17 42h14M18 14c-9-3-10 9-4 9M30 14c9-3 10 9 4 9M18 7q6-7 12 0M20 34c8-4 6-11 10-12m-6 8q-7-1-6-7q6 1 6 7m1 1 5-2"/></svg><span>馆藏与出处<small>白玉背壶瓶</small></span></button>
             </div>
           </form>
           <p class="operation-status" id="ask-status" role="status"></p>
@@ -136,65 +152,116 @@
 </div></section>
     </section>
     <section id="design" class="desk-area" aria-labelledby="design-title" hidden>
-<header class="desk-heading"><div><h1 id="design-title">设计创作</h1><p>从研究依据出发，推敲器型、纹饰与工艺。</p></div></header>
+<header class="desk-heading"><div><h1 id="design-title">设计创作</h1><p>从器型、纹饰与工艺出发，构思你的玉雕作品。</p></div></header>
       <nav class="desk-jump" aria-label="设计创作子页">
         <div class="desk-jump-inner">
-          <a href="#design/plan" aria-controls="plan">拟设计方案</a>
-          <a href="#design/generate" aria-controls="generate">生成效果图</a>
+          <a href="#design/plan" aria-controls="plan">设计与生图</a>
+          <a href="#design/examples" aria-controls="examples">AI 作品示例</a>
         </div>
       </nav>
       <section id="plan" class="workbench workbench--design" aria-labelledby="plan-title" hidden>
       
-      <div class="workbench-content"><header class="page-heading" data-chapter="02"><h2 id="plan-title">想设计一件什么作品？</h2><p>方案生成后，可逐段修改。</p></header>
+      <div class="workbench-content">
+        <div class="studio-intro">
+          <header class="page-heading" data-chapter="02"><h2 id="plan-title">想设计什么作品？</h2><p>可先拟定方案，也可直接生成效果图。</p></header>
       
           <section class="basis evidence-tray" aria-labelledby="basis-title">
-            <div class="basis-title"><div><span class="composer-kicker">EVIDENCE TRAY</span><h2 id="basis-title">研究依据</h2></div><a href="#research/gallery"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12L12 21a6 6 0 0 1-8-9l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8"/></svg>从文献选资料 <span aria-hidden="true">↗</span></a></div>
+            <div class="basis-title"><div><span class="composer-kicker">EVIDENCE TRAY</span><h2 id="basis-title">研究依据</h2></div><a href="#research/gallery" aria-label="从文献选资料"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12L12 21a6 6 0 0 1-8-9l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8"/></svg><span class="reference-label">选取文献</span><span aria-hidden="true">↗</span></a></div>
             <div id="design-basis"></div>
           </section>
+        </div>
           <form id="design-form" class="composer jade-composer" novalidate>
+            <div class="prompt-row" role="group" aria-label="快捷设计方向">
+              <button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考白玉背壶瓶，设计一件案头白玉花器。保留双耳与鼓腹的比例，以浅浮雕表现疏落兰叶。"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10h14M19 10q-3 11-7 15C6 34 14 39 19 39H29C34 39 42 34 36 25Q32 21 29 10M17 42h14M18 14c-9-3-10 9-4 9M30 14c9-3 10 9 4 9M18 7q6-7 12 0M20 34c8-4 6-11 10-12m-6 8q-7-1-6-7q6 1 6 7m1 1 5-2"/></svg><span>案头花器<small>双耳 · 兰叶</small></span></button>
+              <button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考玉镂雕牡丹纹香熏，设计一件便于清洁的青玉香器。盖部用镂雕，腹部用减地浅浮雕表现牡丹。"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42h20M16 41l1-5m15 5-1-5M10 23Q10 39 24 37Q38 39 38 23Z M9 23h30M12 20Q13 14 22 13L22 10Q19 6 24 5Q29 6 26 10V13Q35 14 36 20ZM8 24C0 14 0 32 11 30M40 24C48 14 48 32 37 30M17 18l3-2m2 2 2-2m3 2 1-1M20 30q4-7 8 0q-4 6-8 0Z"/></svg><span>青玉香器<small>镂雕 · 牡丹</small></span></button>
+              <button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考翡翠插屏《四海腾欢》，设计一组小型案头插屏。用龙、云与水纹构成视线，保留材料俏色。"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 39h36M10 39v-5h28v5M7 32V8h34v24ZM10 11h28v18H10ZM11 25q10-3 10-10m0 0 2 1m-2-1-4 1m7 10c5-9 8-4 12-10m-4 0 4 0v4M5 42h10m18 0h10"/></svg><span>案头插屏<small>俏色 · 龙云</small></span></button>
+            </div>
+
             <div class="field-shell">
               <span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span>
               <div class="field-heading"><label for="idea"><svg class="studio-mark" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6L18 10 M5 15L16.8 3.2Q18 2 19.2 3.2L20.8 4.8Q22 6 20.8 7.2L9 19L3 21Z M5 15L9 19 M14 20H21"/></svg>设计需求</label></div>
-              <textarea id="idea" name="idea" aria-describedby="idea-error" rows="4" maxlength="2000" required placeholder="描述用途、器型，或想参考的纹饰与工艺。"></textarea>
+              <textarea id="idea" name="idea" aria-describedby="idea-error draw-status" rows="4" maxlength="4000" required placeholder="描述器型、材质、纹饰，也可补充光线和视角。"></textarea>
             </div>
             <p id="idea-error" class="field-error" hidden>请填写设计需求。</p>
             <div class="form-actions">
               <button type="button" class="example ripple-button" data-clear="design"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19H7l-5-5L14 2l8 8-9 9H9M7 9l8 8M12 19h10"/></svg>清空</button>
               <button type="button" class="example ripple-button" data-example="design"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H5v18h14V8ZM14 3v6h5M9 12h6M9 16h4"/></svg>完整示例</button>
-              <div class="field-footer"><output id="idea-count" for="idea">0 / 2000</output></div>
-              <button class="primary shimmer-button ripple-button" type="submit"><span class="shimmer-spark" aria-hidden="true"></span><span class="shimmer-inner" aria-hidden="true"></span><span class="button-label">拟定方案</span><span class="button-arrow" aria-hidden="true">→</span></button>
+              <div class="field-footer"><output id="idea-count" for="idea">0 / 4000</output></div>
+              <button id="restore-drawing" class="studio-restore" type="button" hidden>载入旧草稿</button>
             </div>
-            <div class="prompt-row" role="group" aria-label="快捷设计方向"><span>设计方向</span>
-              <button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考白玉背壶瓶，设计一件案头白玉花器。保留双耳与鼓腹的比例，以浅浮雕表现疏落兰叶。"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10h14M19 10q-3 11-7 15C6 34 14 39 19 39H29C34 39 42 34 36 25Q32 21 29 10M17 42h14M18 14c-9-3-10 9-4 9M30 14c9-3 10 9 4 9M18 7q6-7 12 0M20 34c8-4 6-11 10-12m-6 8q-7-1-6-7q6 1 6 7m1 1 5-2"/></svg><span>案头花器<small>双耳 · 兰叶</small></span></button>
-              <button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考玉镂雕牡丹纹香熏，设计一件便于清洁的青玉香器。盖部用镂雕，腹部用减地浅浮雕表现牡丹。"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42h20M16 41l1-5m15 5-1-5M10 23Q10 39 24 37Q38 39 38 23Z M9 23h30M12 20Q13 14 22 13L22 10Q19 6 24 5Q29 6 26 10V13Q35 14 36 20ZM8 24C0 14 0 32 11 30M40 24C48 14 48 32 37 30M17 18l3-2m2 2 2-2m3 2 1-1M20 30q4-7 8 0q-4 6-8 0Z"/></svg><span>青玉香器<small>镂雕 · 牡丹</small></span></button>
-              <button type="button" class="ripple-button" data-prompt-for="idea" data-prompt="参考翡翠插屏《四海腾欢》，设计一组小型案头插屏。用龙、云与水纹构成视线，保留材料俏色。"><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 39h36M10 39v-5h28v5M7 32V8h34v24ZM10 11h28v18H10ZM11 25q10-3 10-10m0 0 2 1m-2-1-4 1m7 10c5-9 8-4 12-10m-4 0 4 0v4M5 42h10m18 0h10"/></svg><span>案头插屏<small>俏色 · 龙云</small></span></button>
+            <div class="studio-tools">
+              <div class="studio-format">
+                <label for="draw-size">画幅</label>
+                <select id="draw-size">
+                  <option value="auto">不限</option><option value="1024x1024">1:1</option>
+                  <option value="1280x960">4:3</option><option value="1536x864">16:9</option>
+                </select>
+                <fieldset id="format-direction" aria-label="画幅方向，可不选">
+                  <button type="button" value="landscape" aria-pressed="false"><i aria-hidden="true"></i>横幅</button>
+                  <button type="button" value="portrait" aria-pressed="false"><i aria-hidden="true"></i>竖幅</button>
+                </fieldset>
+              </div>
+              <div class="studio-buttons">
+              <button class="studio-plan ripple-button" type="submit"><span class="button-label">拟定方案</span></button>
+              <button class="primary shimmer-button ripple-button" type="button" id="draw-submit"><span class="shimmer-spark" aria-hidden="true"></span><span class="shimmer-inner" aria-hidden="true"></span><span class="button-label">生成效果图</span><span class="button-arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
           </form>
+          <p class="operation-status" id="draw-status" role="status"></p>
           <p class="operation-status" id="design-status" role="status"></p>
           <section class="research-result" id="design-result" aria-label="方案结果" hidden></section>
       </div>
-      <aside class="material-slot material-slot--design archive" aria-label="器物图版" data-archive></aside>
+      <div class="studio-preview">
+        <figure id="studio-preview" aria-labelledby="preview-label">
+          <figcaption>
+            <div aria-live="polite"><small id="preview-label">AI 生成示例</small><h3 id="preview-title">青玉双耳牡丹香器</h3></div>
+            <div class="sample-nav">
+              <button type="button" id="sample-prev" aria-label="上一张效果图">←</button>
+              <span id="sample-position"></span>
+              <button type="button" id="sample-next" aria-label="下一张效果图">→</button>
+            </div>
+            <div class="studio-downloads"><a id="draw-download" download hidden>下载效果图 ↓</a><a id="draw-original" download hidden>原图 ↓</a></div>
+          </figcaption>
+          <a class="studio-image" id="studio-zoom" href="./images/studio/jade-peony.jpg" target="_blank" rel="noopener" aria-label="放大预览（新窗口）">
+            <img id="studio-sample" src="./images/studio/jade-peony.jpg" alt="深青色双耳牡丹纹香器，盖顶有透雕花叶" width="1254" height="1254" loading="lazy">
+            <img id="draw-image" alt="本次生成的玉雕效果图" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+        </figure>
+      </div>
     </section>
-      <section id="generate" class="drawing-section" aria-labelledby="draw-title" hidden>
-        <header class="drawing-heading"><h2 id="draw-title">构想画面</h2><p>可描述材质、光线、背景和视角。</p></header>
-        <div class="drawing-grid">
-          <form id="draw-form" class="composer jade-composer drawing-form" novalidate>
-            <div class="field-shell"><span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span>
-              <div class="field-heading"><label for="draw-prompt"><svg class="studio-mark" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4H20Q21 4 21 5V19Q21 20 20 20H4Q3 20 3 19V5Q3 4 4 4Z M3 17L9 11L14 16L17.5 12.5L21 16 M15 9A1.5 1.5 0 1 0 15 6A1.5 1.5 0 1 0 15 9"/></svg>生图说明</label></div>
-              <textarea id="draw-prompt" rows="7" maxlength="4000" aria-describedby="draw-status" placeholder="例如，青玉案头香器，圆润鼓腹，盖部透雕，浅浮雕牡丹，暖白背景，三分之四侧视图。"></textarea>
+      <section id="examples" class="ink-library" aria-labelledby="examples-title" hidden>
+        <div class="ink-library-content">
+          <header class="work-title archive-title">
+            <div><h2 id="examples-title">AI 作品示例</h2><p>浏览玉雕效果图，选取设计思路。</p></div>
+            <div class="archive-summary" aria-label="作品概览">
+              <span><strong id="example-total"></strong>作品总数</span>
+              <span><strong id="example-green"></strong>青玉作品</span>
+              <span><strong id="example-white"></strong>白玉作品</span>
             </div>
-            <div class="draw-settings"><label for="draw-size">画幅</label><select id="draw-size"><option value="1024x1024">方形 1:1</option><option value="1536x1024">横向 3:2</option><option value="1024x1536">纵向 2:3</option></select></div>
-            <div class="form-actions">
-              <div class="field-footer"><output id="draw-count" for="draw-prompt">0 / 4000</output></div>
-              <button class="primary shimmer-button ripple-button" type="submit"><span class="shimmer-spark" aria-hidden="true"></span><span class="shimmer-inner" aria-hidden="true"></span><span class="button-label">生成效果图</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          </header>
+          <div class="library-toolband">
+            <div class="library-controls">
+              <label class="gallery-search"><span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span><span class="sr-only">搜索 AI 作品</span><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg><input type="search" id="example-search" placeholder="搜索作品、玉色、纹饰或工艺"><kbd>⌕</kbd></label>
+              <label class="sort-control"><span class="border-beam-frame" aria-hidden="true"><span class="border-beam"></span></span><span class="control-caption">排序</span><select id="example-sort" aria-label="排序"><option value="relevance">相关程度</option><option value="title">作品名称</option></select></label>
+              <button type="button" id="example-saved" class="example ripple-button" aria-pressed="false"><svg class="save-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.25h8v11.5L8 10.75l-4 3z"/></svg><span>我的收藏</span></button>
             </div>
-            <p id="draw-status" class="operation-status" role="status"></p>
-          </form>
-          <figure class="draw-preview" aria-labelledby="draw-preview-title">
-            <figcaption id="draw-preview-title"><svg class="studio-mark" aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V4H8 M16 4H21V9 M21 15V20H16 M8 20H3V15 M9 12H15 M12 9V15"/></svg>效果图预览</figcaption>
-            <div class="draw-preview-canvas"><p id="draw-empty">生成后的效果图将显示在这里</p><img id="draw-image" alt="根据生图说明生成的玉雕效果图" hidden></div>
-            <a id="draw-download" class="example" download hidden>下载效果图</a>
-          </figure>
+            <div class="library-filters">
+              <label>纹饰 <select id="example-pattern"><option value="">全部纹饰</option></select></label>
+              <label>工艺 <select id="example-craft"><option value="">全部工艺</option></select></label>
+              <button type="button" id="example-clear" aria-label="清空筛选" class="example ripple-button">清空<span class="reset-suffix">筛选</span></button>
+            </div>
+            <div class="categories" id="example-filters" role="group" aria-label="按玉色筛选"></div>
+          </div>
+          <p class="library-count" id="example-count" role="status"></p>
+          <div class="masonry" id="example-list"></div>
+          <dialog id="example-detail" aria-labelledby="example-title">
+            <button type="button" id="example-close" aria-label="关闭作品详情">×</button>
+            <img id="example-image" alt="">
+            <div><small>AI 生成示例</small><h3 id="example-title"></h3><p id="example-notes"></p><p id="example-tags"></p>
+              <button type="button" id="example-apply">带入设计</button><a id="example-download" download>下载原图 ↓</a>
+            </div>
+          </dialog>
         </div>
       </section>
     </section>
@@ -217,6 +284,6 @@
     <div class="footer-catalog"><span lang="en">BJYC / DIGITAL ARCHIVE</span><small>器物 · 文献 · 方案</small></div>
     <nav class="footer-links" aria-label="页脚导航"><a href="#"><span aria-hidden="true">↖</span><span>返回陈列</span></a><a href="#about"><span>关于项目</span><span aria-hidden="true">↗</span></a></nav>
   </footer>
-</div>
+</div>
 </body>
 </html>
